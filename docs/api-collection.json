@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "Slooze Food Ordering Assignment",
+    "_postman_id": "2f13f7ca-d2ad-4330-98fd-d308fc2c1612",
+    "description": "Collection for exercising the assignment APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Session Snapshot",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/session?actorId=captain-marvel",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "session"],
+          "query": [
+            {
+              "key": "actorId",
+              "value": "captain-marvel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Restaurants",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/restaurants?actorId=captain-america",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "restaurants"],
+          "query": [
+            {
+              "key": "actorId",
+              "value": "captain-america"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders?actorId=nick-fury",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders"],
+          "query": [
+            {
+              "key": "actorId",
+              "value": "nick-fury"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add Cart Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actorId\": \"thanos\",\n  \"restaurantId\": \"india-spice-route\",\n  \"menuItemId\": \"paneer-tikka-bowl\",\n  \"quantity\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/cart/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "cart", "items"]
+        }
+      }
+    },
+    {
+      "name": "Checkout Cart",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actorId\": \"captain-marvel\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/checkout",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "checkout"]
+        }
+      }
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actorId\": \"captain-marvel\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/ord-seed-india/cancel",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "ord-seed-india", "cancel"]
+        }
+      }
+    },
+    {
+      "name": "Update Payment Method",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actorId\": \"nick-fury\",\n  \"label\": \"Updated Corporate Card\",\n  \"type\": \"Visa\",\n  \"holderName\": \"Captain Marvel\",\n  \"last4\": \"5555\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/captain-marvel/payment-method",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "captain-marvel", "payment-method"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
